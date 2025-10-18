@@ -61,3 +61,4 @@ pgdata/
 # Outros
 *.swp
 *~
+uv.lock
