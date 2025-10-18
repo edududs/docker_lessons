@@ -39,5 +39,10 @@ WORKDIR /app
 # Como o manage.py e o diretório 'core' estão na raiz, copiamos tudo
 COPY . /app
 
-# 3. Comando de Execução (agora o CMD pode usar uv)
-CMD ["uv", "run", "gunicorn", "core.wsgi:application", "--bind", "0.0.0.0:8000"]
+# Torna o script entrypoint executável
+RUN chmod +x /app/entrypoint.sh
+
+# 3. Comando de Execução (O ENTRYPOINT executa o script)
+ENTRYPOINT ["/app/entrypoint.sh"]
+# O CMD agora é apenas o que o entrypoint.sh deve EXECUTAR após as tarefas de pré-execução
+CMD ["gunicorn", "core.asgi:application", "-k", "uvicorn.workers.UvicornWorker", "--bind", "0.0.0.0:8000", "--workers", "4"]
