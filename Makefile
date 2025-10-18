@@ -5,8 +5,6 @@
 COMPOSE_FILE = docker-compose.yaml
 # Nome do serviço principal da aplicação Django
 APP_SERVICE = web
-# Porta de acesso local
-PORT = 8000
 
 # =======================================================================
 # Comandos Principais

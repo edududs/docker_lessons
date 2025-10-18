@@ -45,4 +45,4 @@ RUN chmod +x /app/entrypoint.sh
 # 3. Comando de Execução (O ENTRYPOINT executa o script)
 ENTRYPOINT ["/app/entrypoint.sh"]
 # O CMD agora é apenas o que o entrypoint.sh deve EXECUTAR após as tarefas de pré-execução
-CMD ["gunicorn", "core.asgi:application", "-k", "uvicorn.workers.UvicornWorker", "--bind", "0.0.0.0:8000", "--workers", "4"]
+CMD ["gunicorn", "core.asgi:application", "-k", "uvicorn.workers.UvicornWorker", "--bind", "0.0.0.0:8888", "--workers", "4"]

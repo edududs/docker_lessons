@@ -35,7 +35,7 @@ make up
 docker compose up -d
 ```
 
-A aplicação estará disponível em: http://localhost:8000
+A aplicação estará disponível em: http://localhost:8888
 
 ### Comandos Úteis
 
