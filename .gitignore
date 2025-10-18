@@ -1,0 +1,63 @@
+# ----------------------------------------------------------------------
+# 1. Ambientes Virtuais e Gerenciamento de Pacotes (uv)
+# ----------------------------------------------------------------------
+# O uv cria um ambiente virtual (venv) por padrão no local, mas você pode
+# tê-lo configurado para um diretório específico, como '.venv'.
+.venv
+venv/
+env/
+.env
+
+# uv.lock deve ser COMMITTED (versionado) para garantir builds reprodutíveis!
+# # uv.lock
+
+# ----------------------------------------------------------------------
+# 2. Arquivos Gerados pelo Python
+# ----------------------------------------------------------------------
+# Arquivos de bytecode compilado
+__pycache__/
+*.pyc
+
+# Pacotes instalados no modo editável/builds
+*.egg-info/
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+build/
+dist/
+
+# ----------------------------------------------------------------------
+# 3. Arquivos Específicos do Django
+# ----------------------------------------------------------------------
+# Arquivos estáticos (coletados pelo 'collectstatic')
+# Estes são gerados e não devem ser versionados.
+/static_root/
+/staticfiles/
+/media/
+
+# Banco de dados SQLite de desenvolvimento (se usado)
+# Se você usar o PostgreSQL no Docker, não terá este arquivo, mas é bom prevenir.
+db.sqlite3
+
+# Arquivos de log
+*.log
+
+# ----------------------------------------------------------------------
+# 4. Arquivos Específicos do Docker
+# ----------------------------------------------------------------------
+# Dados persistidos de contêineres de desenvolvimento
+# O diretório que guarda os dados do PostgreSQL.
+pgdata/
+
+# ----------------------------------------------------------------------
+# 5. Configurações de IDEs (Editores de Código)
+# ----------------------------------------------------------------------
+# Visual Studio Code
+.vscode/
+
+# JetBrains IDEs (PyCharm, IntelliJ)
+.idea/
+
+# Outros
+*.swp
+*~

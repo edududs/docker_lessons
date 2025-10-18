@@ -1,0 +1,53 @@
+services:
+  # 1. Serviço de Banco de Dados PostgreSQL
+  db:
+    image: postgres:16-alpine
+    container_name: postgres_db
+    restart: always
+    environment:
+      # Variáveis usadas pelo PostgreSQL para inicializar o DB
+      POSTGRES_DB: postgres_docker_test
+      POSTGRES_USER: postgres_docker_test
+      POSTGRES_PASSWORD: postgres_docker_test
+    volumes:
+      - postgres_data:/var/lib/postgresql/data/
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  # 2. Serviço Web (Sua aplicação Django)
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: final # Usa a fase de produção
+    container_name: django_docker_test_web
+    restart: always
+    environment:
+      # Variáveis lidas pelo código Django (usadas, por exemplo, no settings.py)
+      SECRET_KEY: secret_key_django_docker_test
+      DEBUG: 'True'
+      ALLOWED_HOSTS: '*'
+      
+      # Variáveis para conexão com o DB
+      # ATENÇÃO: Os valores devem ser exatamente os mesmos definidos no serviço 'db'
+      DB_ENGINE: django.db.backends.postgresql
+      DB_NAME: postgres_docker_test
+      DB_USER: postgres_docker_test
+      DB_PASSWORD: postgres_docker_test
+      DB_HOST: db # O host é o nome do serviço (db)
+      DB_PORT: 5432
+
+    volumes:
+      - .:/app # Mapeamento para desenvolvimento
+    ports:
+      - "8000:8000"
+    command: sh -c "uv run manage.py makemigrations && uv run manage.py migrate --noinput && uv run gunicorn core.asgi:application -k uvicorn.workers.UvicornWorker --bind 0.0.0.0:8000 --workers "
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  postgres_data:

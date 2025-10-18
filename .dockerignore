@@ -1,0 +1,54 @@
+# ----------------------------------------------------------------------
+# 1. Código Fonte do SCM (Versionamento)
+# ----------------------------------------------------------------------
+# Isso é crucial! Não precisamos de todo o histórico Git na nossa imagem.
+.git
+.gitignore
+
+# ----------------------------------------------------------------------
+# 2. Ambientes e Caches Locais (Não necessários para o build da imagem)
+# ----------------------------------------------------------------------
+# Seu ambiente virtual local (o build cria seu próprio)
+.venv
+venv/
+env/
+
+# Caches de ferramentas
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+
+# Diretório de cache do uv (acelera o build, mas não deve ir para a imagem final)
+.uv/
+
+# ----------------------------------------------------------------------
+# 3. Arquivos de Configuração Sensíveis e de Desenvolvimento
+# ----------------------------------------------------------------------
+# **IMPORTANTE:** O `.env` contém segredos (chaves, senhas) e deve ser excluído
+# da imagem, pois ele é injetado em *runtime* pelo docker-compose.
+.env
+*.env
+*.pem
+*.key
+*.crt
+
+# ----------------------------------------------------------------------
+# 4. Arquivos Gerados Localmente
+# ----------------------------------------------------------------------
+# Arquivos estáticos e de mídia (são gerados no contêiner ou devem ser servidos via volume)
+/static_root/
+/staticfiles/
+/media/
+
+# Banco de dados local (se usado)
+db.sqlite3
+
+# Dados persistidos de contêineres de desenvolvimento
+pgdata/
+
+# ----------------------------------------------------------------------
+# 5. Arquivos de Build do Docker
+# ----------------------------------------------------------------------
+# O próprio Dockerfile e o docker-compose.yml não são necessários dentro da imagem
+Dockerfile
+docker-compose.yml
