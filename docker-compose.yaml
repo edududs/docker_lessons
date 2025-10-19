@@ -9,6 +9,8 @@ services:
       POSTGRES_DB: postgres_docker_test
       POSTGRES_USER: postgres_docker_test
       POSTGRES_PASSWORD: postgres_docker_test
+    ports:
+      - "5432:5432"  # Expor PostgreSQL para conexão local
     volumes:
       - postgres_data:/var/lib/postgresql/data/
     healthcheck:
@@ -16,6 +18,17 @@ services:
       interval: 5s
       timeout: 5s
       retries: 5
+
+  # 1.5 Serviço Redis Stack
+  redis:
+    image: redis/redis-stack:latest
+    container_name: redis_stack
+    restart: always
+    ports:
+      - "6379:6379"  # Redis tradicional
+      - "8050:8050"  # Redis Stack UI
+    volumes:
+      - redis_data:/data
 
   # 2. Serviço Web (Sua aplicação Django)
   web:
@@ -40,13 +53,20 @@ services:
       DB_HOST: db # O host é o nome do serviço (db)
       DB_PORT: 5432
 
+      # Variáveis para conexão com o Redis (opcional, mas recomendado configurar)
+      REDIS_URL: redis://redis:6379
+
     volumes:
       - .:/app # Mapeamento para desenvolvimento
+      - /app/.venv # Exclui .venv do volume mapeado
     ports:
       - "8888:8888"
     depends_on:
       db:
         condition: service_healthy
+      redis:
+        condition: service_started
 
 volumes:
   postgres_data:
+  redis_data:

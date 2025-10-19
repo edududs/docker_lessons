@@ -11,6 +11,7 @@ set -e
 echo "--- Executando makemigrations e migrate..."
 uv run python manage.py makemigrations
 uv run python manage.py migrate --noinput
+uv run python manage.py migrate_redis
 
 # 3. Executa a Coleta de Estáticos (Boa prática para produção)
 echo "--- Coletando arquivos estáticos..."

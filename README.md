@@ -118,11 +118,22 @@ O Dockerfile implementa uma estratégia multi-stage:
 
 ## 📡 API
 
-A aplicação expõe uma API REST simples:
+A aplicação expõe uma API REST com Django Ninja:
 
 - **Endpoint**: `/api/`
 - **Documentação**: Disponível em `/api/docs`
 - **Teste**: `GET /api/hello` retorna mensagem de saudação
+
+### 🔍 Redis-OM Integration
+
+O projeto implementa **Redis-OM** para operações eficientes de busca e cache:
+
+- **Modelo**: `User` com campos indexáveis (email, cpf)
+- **Endpoints**: CRUD completo em `/api/users/`
+- **Busca**: RedisSearch para consultas rápidas por email
+- **Comandos**: 
+  - `python manage.py migrate_redis` - Cria índices
+  - `python manage.py test_redis_om` - Testa funcionalidade
 
 ## 🗄️ Banco de Dados
 
